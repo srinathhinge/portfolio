@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Srinath Hinge | ECE Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Oxanium:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg: #0a0c0f;
+      --surface: #0f1318;
+      --card: #141920;
+      --border: #1e2a38;
+      --accent: #f0a500;
+      --accent2: #00d4ff;
+      --text: #d4dde8;
+      --muted: #6b7f94;
+      --danger: #ff4c4c;
+      --glow: rgba(240,165,0,0.15);
+      --glow2: rgba(0,212,255,0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── GRID BG ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(240,165,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240,165,0,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── SCANLINES ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.05) 2px,
+        rgba(0,0,0,0.05) 4px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 260px;
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-header {
+      padding: 32px 24px 24px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .sidebar-header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .logo-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-name {
+      font-family: 'Oxanium', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .sidebar-title {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--accent2);
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    /* Profile photo area */
+    .photo-area {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-ring {
+      position: relative;
+      width: 64px; height: 64px;
+      flex-shrink: 0;
+    }
+
+    .profile-ring::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent), var(--accent2), var(--accent));
+      animation: spin 6s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #profilePhoto {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+      border: 3px solid var(--bg);
+      display: block;
+    }
+
+    .photo-meta { flex: 1; min-width: 0; }
+    .photo-meta small {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .upload-btn {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: none;
+      border: 1px solid rgba(240,165,0,0.3);
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+    }
+    .upload-btn:hover { background: rgba(240,165,0,0.1); }
+
+    /* NAV */
+    nav { flex: 1; padding: 16px 0; overflow-y: auto; }
+
+    .nav-section-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 8px 24px 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 24px;
+      cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--muted);
+      text-transform: uppercase;
+      border-left: 3px solid transparent;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .nav-item:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+
+    .nav-item.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      background: var(--glow);
+    }
+
+    .nav-item i { width: 18px; text-align: center; font-size: 14px; }
+
+    /* Sidebar bottom */
+    .sidebar-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .resume-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      background: linear-gradient(135deg, var(--accent), #d4890a);
+      color: #000;
+      font-family: 'Oxanium', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 20px rgba(240,165,0,0.3);
+    }
+    .resume-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(240,165,0,0.4); }
+    .resume-btn.disabled { opacity: 0.4; pointer-events: none; background: var(--border); color: var(--muted); box-shadow: none; }
+
+    .upload-resume-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .upload-resume-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── MAIN ── */
+    .main-wrap {
+      margin-left: 260px;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      position: sticky; top: 0;
+      background: rgba(10,12,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+    }
+
+    .topbar-breadcrumb {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .topbar-breadcrumb span { color: var(--accent); }
+
+    .status-dot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ── CONTENT PAGES ── */
+    .page { display: none; padding: 40px; animation: fadeIn 0.4s ease; }
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ── PAGE HEADINGS ── */
+    .page-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .page-heading h2 {
+      font-family: 'Oxanium', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .page-heading .tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      padding: 3px 10px;
+      border: 1px solid rgba(240,165,0,0.3);
+      border-radius: 20px;
+      background: var(--glow);
+    }
+
+    /* ── HOME PAGE ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .hero-left { display: flex; flex-direction: column; justify-content: center; }
+
+    .hero-eyebrow {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--accent2);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-name {
+      font-family: 'Oxanium', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .hero-name span { color: var(--accent); }
+
+    .hero-role {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-bio {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text);
+      max-width: 460px;
+      margin-bottom: 28px;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: all 0.2s;
+      text-transform: uppercase;
+    }
+
+    .hero-link.primary {
+      background: var(--accent);
+      color: #000;
+      box-shadow: 0 4px 20px rgba(240,165,0,0.3);
+    }
+    .hero-link.primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(240,165,0,0.4); }
+
+    .hero-link.secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .hero-link.secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* STAT CARDS */
+    .hero-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-content: start;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    .stat-card:hover { border-color: rgba(240,165,0,0.4); transform: translateY(-4px); }
+
+    .stat-icon {
+      font-size: 22px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-family: 'Oxanium', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* SKILL GRID */
+    .section-title {
+      font-family: 'Oxanium', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::before { content: '//'; font-family: 'Share Tech Mono', monospace; color: var(--muted); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .skill-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+    }
+
+    .skill-pill:hover { border-color: rgba(240,165,0,0.4); background: rgba(240,165,0,0.05); }
+
+    .skill-pill i { color: var(--accent); font-size: 14px; width: 16px; }
+
+    /* ── EDUCATION ── */
+    .edu-timeline { position: relative; padding-left: 32px; }
+
+    .edu-timeline::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 10px;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+
+    .edu-item {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .edu-item::before {
+      content: '';
+      position: absolute;
+      left: -27px;
+      top: 24px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .edu-item:hover { border-color: rgba(240,165,0,0.4); }
+
+    .edu-period {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--accent2);
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .edu-degree {
+      font-family: 'Oxanium', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .edu-school {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .edu-score {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 12px;
+      background: rgba(240,165,0,0.1);
+      border: 1px solid rgba(240,165,0,0.2);
+      border-radius: 20px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .edu-courses {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+      border-left: 3px solid var(--accent);
+      transition: all 0.2s;
+    }
+    .exp-card:hover { transform: translateX(4px); }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .exp-role {
+      font-family: 'Oxanium', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .exp-company {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .exp-period {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .exp-bullets { list-style: none; padding: 0; }
+    .exp-bullets li {
+      font-size: 14px;
+      color: var(--text);
+      padding: 5px 0 5px 20px;
+      position: relative;
+      line-height: 1.6;
+    }
+    .exp-bullets li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.25s;
+      position: relative;
+    }
+
+    .project-card:hover { border-color: rgba(240,165,0,0.5); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+
+    .project-banner {
+      height: 80px;
+      background: linear-gradient(135deg, #0f1a2e, #162038);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 8px,
+        rgba(240,165,0,0.03) 8px,
+        rgba(240,165,0,0.03) 16px
+      );
+    }
+
+    .project-body { padding: 20px; }
+
+    .project-number {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-family: 'Oxanium', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .tool-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tool-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      padding: 3px 9px;
+      border: 1px solid rgba(0,212,255,0.25);
+      color: var(--accent2);
+      border-radius: 4px;
+      background: rgba(0,212,255,0.05);
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .contact-card:hover { border-color: rgba(240,165,0,0.4); transform: translateY(-4px); }
+
+    .contact-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: var(--glow);
+      border: 1px solid rgba(240,165,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .contact-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .contact-value {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    /* ── MOBILE TOGGLE ── */
+    .mob-toggle {
+      display: none;
+      position: fixed;
+      bottom: 20px; right: 20px;
+      z-index: 200;
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(240,165,0,0.4);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 99;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main-wrap { margin-left: 0; }
+      .mob-toggle { display: flex; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-name { font-size: 36px; }
+      .hero-right { grid-template-columns: 1fr 1fr; }
+      .page { padding: 24px 16px; }
+      .topbar { padding: 12px 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-right { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-tag">// Portfolio v1.0</div>
+      <div class="sidebar-name">SRINATH<br>HINGE</div>
+      <div class="sidebar-title">ECE ENGINEER · IoT · EMBEDDED</div>
+    </div>
+
+    <div class="photo-area">
+      <div class="profile-ring">
+        <img id="profilePhoto" src="https://ui-avatars.com/api/?name=SH&background=1a2234&color=f0a500&size=64&bold=true" alt="Profile"/>
+      </div>
+      <div class="photo-meta">
+        <small>PROFILE IMAGE</small>
+        <button class="upload-btn" onclick="document.getElementById('photoInput').click()">
+          <i class="fa fa-upload"></i> Upload
+        </button>
+        <input id="photoInput" type="file" accept="image/*" style="display:none"/>
+      </div>
+    </div>
+
+    <nav>
+      <div class="nav-section-label">Navigate</div>
+      <div class="nav-item active" onclick="showPage('home')">
+        <i class="fa fa-house"></i> Home
+      </div>
+      <div class="nav-item" onclick="showPage('education')">
+        <i class="fa fa-graduation-cap"></i> Education
+      </div>
+      <div class="nav-item" onclick="showPage('experience')">
+        <i class="fa fa-briefcase"></i> Experience
+      </div>
+      <div class="nav-item" onclick="showPage('projects')">
+        <i class="fa fa-microchip"></i> Projects
+      </div>
+      <div class="nav-item" onclick="showPage('contact')">
+        <i class="fa fa-satellite-dish"></i> Contact
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="upload-resume-btn" onclick="document.getElementById('resumeInput').click()">
+        <i class="fa fa-file-arrow-up"></i> Upload Resume
+      </button>
+      <input id="resumeInput" type="file" accept="application/pdf" style="display:none"/>
+      <a id="resumeDownload" href="#" class="resume-btn disabled" download>
+        <i class="fa fa-file-lines"></i> Download Resume
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-wrap">
+    <div class="topbar">
+      <div class="topbar-breadcrumb">
+        <span id="breadcrumb">home</span>
+      </div>
+      <div class="status-dot">
+        <div class="dot"></div>
+        AVAILABLE · HYDERABAD
+      </div>
+    </div>
+
+    <!-- ── HOME ── -->
+    <div id="page-home" class="page active">
+      <div class="hero">
+        <div class="hero-left">
+          <div class="hero-eyebrow">B.Tech ECE · Batch 2026</div>
+          <div class="hero-name">SRINATH<br><span>HINGE</span></div>
+          <div class="hero-role">> Embedded Systems Engineer &amp; IoT Developer</div>
+          <p class="hero-bio">
+            Electronics and Communication Engineering student passionate about building intelligent embedded systems, IoT solutions, and real-world hardware integrations. Bridging firmware and connectivity to create smart, reliable systems.
+          </p>
+          <div class="hero-links">
+            <a href="https://www.linkedin.com/in/srinath-hinge-36785a38a/" target="_blank" class="hero-link primary">
+              <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+            <a href="https://github.com/srinathhinge" target="_blank" class="hero-link secondary">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a href="mailto:srinathhinge01@gmail.com" class="hero-link secondary">
+              <i class="fa fa-envelope"></i> Email
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa fa-star"></i></div>
+            <div class="stat-value">7.58</div>
+            <div class="stat-label">CGPA</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa fa-microchip"></i></div>
+            <div class="stat-value">2+</div>
+            <div class="stat-label">IoT Projects</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa fa-certificate"></i></div>
+            <div class="stat-value">97.1%</div>
+            <div class="stat-label">Intermediate</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa fa-trophy"></i></div>
+            <div class="stat-value">10.0</div>
+            <div class="stat-label">SSC GPA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Technical Skills</div>
+      <div class="skills-grid">
+        <div class="skill-pill"><i class="fa fa-code"></i> Java</div>
+        <div class="skill-pill"><i class="fa fa-database"></i> SQL</div>
+        <div class="skill-pill"><i class="fa fa-globe"></i> HTML</div>
+        <div class="skill-pill"><i class="fa fa-microchip"></i> Embedded C</div>
+        <div class="skill-pill"><i class="fa fa-microchip"></i> Arduino</div>
+        <div class="skill-pill"><i class="fa fa-server"></i> Raspberry Pi</div>
+        <div class="skill-pill"><i class="fa fa-chart-line"></i> MATLAB</div>
+        <div class="skill-pill"><i class="fa fa-sitemap"></i> Multisim</div>
+        <div class="skill-pill"><i class="fa fa-wifi"></i> IoT Systems</div>
+        <div class="skill-pill"><i class="fa fa-bolt"></i> Digital Electronics</div>
+        <div class="skill-pill"><i class="fa fa-wave-square"></i> Signal Processing</div>
+        <div class="skill-pill"><i class="fa fa-broadcast-tower"></i> Communication Systems</div>
+      </div>
+
+      <div class="section-title">Soft Skills</div>
+      <div class="skills-grid">
+        <div class="skill-pill"><i class="fa fa-comments"></i> Communication</div>
+        <div class="skill-pill"><i class="fa fa-puzzle-piece"></i> Problem-Solving</div>
+        <div class="skill-pill"><i class="fa fa-users"></i> Team Collaboration</div>
+        <div class="skill-pill"><i class="fa fa-magnifying-glass"></i> Analytical Thinking</div>
+      </div>
+    </div>
+
+    <!-- ── EDUCATION ── -->
+    <div id="page-education" class="page">
+      <div class="page-heading">
+        <h2>Education</h2>
+        <div class="tag">ACADEMIC RECORD</div>
+      </div>
+      <div class="edu-timeline">
+        <div class="edu-item">
+          <div class="edu-period">2022 — 2026</div>
+          <div class="edu-degree">B.Tech · Electronics &amp; Communication Engineering</div>
+          <div class="edu-school">Geethanjali College of Engineering and Technology, Hyderabad</div>
+          <div class="edu-score"><i class="fa fa-star-half-stroke"></i> CGPA: 7.58</div>
+          <div class="edu-courses">
+            <strong style="color: var(--text); font-size: 13px; display: block; margin-bottom: 6px;">Core Coursework:</strong>
+            Digital Signal Processing · Microprocessors &amp; Microcontrollers · Embedded Systems · Control Systems · Analog &amp; Digital Communication · Electromagnetic Theory
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-period">2020 — 2022</div>
+          <div class="edu-degree">Intermediate · MPC</div>
+          <div class="edu-school">Sri Chaitanya Junior Kalasala</div>
+          <div class="edu-score"><i class="fa fa-percent"></i> Percentage: 97.1%</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-period">2020</div>
+          <div class="edu-degree">SSC (Class X)</div>
+          <div class="edu-school">SR Digi School</div>
+          <div class="edu-score"><i class="fa fa-award"></i> GPA: 10.0 / 10.0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── EXPERIENCE ── -->
+    <div id="page-experience" class="page">
+      <div class="page-heading">
+        <h2>Experience</h2>
+        <div class="tag">WORK HISTORY</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Intern</div>
+            <div class="exp-company">Eduskills</div>
+          </div>
+          <div class="exp-period">APR 2024 — JUN 2024</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Completed industry-oriented training and worked on practical embedded system applications.</li>
+          <li>Developed hands-on skills in Microcontrollers and Embedded C programming.</li>
+          <li>Gained real-world experience with IoT development, sensor interfacing, and real-time systems.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ── PROJECTS ── -->
+    <div id="page-projects" class="page">
+      <div class="page-heading">
+        <h2>Projects</h2>
+        <div class="tag">ENGINEERING BUILDS</div>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-banner">🚗</div>
+          <div class="project-body">
+            <div class="project-number">PROJECT_01</div>
+            <div class="project-title">Smart IoV Guard</div>
+            <p class="project-desc">
+              An IoT-based intelligent vehicle monitoring and safety system. Integrates sensors with a microcontroller to detect abnormal operations and environmental hazards, with real-time alert mechanisms via cloud connectivity.
+            </p>
+            <div class="tool-tags">
+              <span class="tool-tag">Arduino</span>
+              <span class="tool-tag">IoT Sensors</span>
+              <span class="tool-tag">Embedded C</span>
+              <span class="tool-tag">Python</span>
+              <span class="tool-tag">Cloud Services</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-banner">🏠</div>
+          <div class="project-body">
+            <div class="project-number">PROJECT_02</div>
+            <div class="project-title">Home Automation System</div>
+            <p class="project-desc">
+              WiFi-based home automation using ESP8266/ESP32 for remote control of lights and appliances. Implements MQTT protocol and cloud integration for real-time monitoring, scheduling, and voice control via Amazon Alexa. Includes custom PCB design.
+            </p>
+            <div class="tool-tags">
+              <span class="tool-tag">ESP8266/ESP32</span>
+              <span class="tool-tag">MQTT</span>
+              <span class="tool-tag">Arduino IDE</span>
+              <span class="tool-tag">Blynk</span>
+              <span class="tool-tag">EasyEDA</span>
+              <span class="tool-tag">KiCad</span>
+              <span class="tool-tag">Alexa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CONTACT ── -->
+    <div id="page-contact" class="page">
+      <div class="page-heading">
+        <h2>Contact</h2>
+        <div class="tag">GET IN TOUCH</div>
+      </div>
+      <div class="contact-grid">
+        <a href="mailto:srinathhinge01@gmail.com" class="contact-card">
+          <div class="contact-icon"><i class="fa fa-envelope"></i></div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">srinathhinge01@gmail.com</div>
+        </a>
+        <a href="tel:9381692949" class="contact-card">
+          <div class="contact-icon"><i class="fa fa-phone"></i></div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+91 9381692949</div>
+        </a>
+        <a href="https://www.linkedin.com/in/srinath-hinge-36785a38a/" target="_blank" class="contact-card">
+          <div class="contact-icon"><i class="fa-brands fa-linkedin"></i></div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">srinath-hinge-36785a38a</div>
+        </a>
+        <a href="https://github.com/srinathhinge" target="_blank" class="contact-card">
+          <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value">github.com/srinathhinge</div>
+        </a>
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fa fa-location-dot"></i></div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Hyderabad, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile toggle -->
+  <button class="mob-toggle" onclick="toggleSidebar()" id="mobToggle">
+    <i class="fa fa-bars" id="mobIcon"></i>
+  </button>
+
+  <script>
+    /* ── Navigation ── */
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      document.getElementById('breadcrumb').textContent = id;
+      document.querySelectorAll('.nav-item').forEach(n => {
+        if (n.textContent.trim().toLowerCase().includes(id.slice(0,4))) n.classList.add('active');
+      });
+      closeSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ── Mobile sidebar ── */
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      const icon = document.getElementById('mobIcon');
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('open');
+      icon.className = sidebar.classList.contains('open') ? 'fa fa-xmark' : 'fa fa-bars';
+    }
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('open');
+      document.getElementById('mobIcon').className = 'fa fa-bars';
+    }
+
+    /* ── Profile Photo ── */
+    const photoInput = document.getElementById('photoInput');
+    const profilePhoto = document.getElementById('profilePhoto');
+    photoInput.addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        profilePhoto.src = ev.target.result;
+        try { localStorage.setItem('srinath_photo', ev.target.result); } catch(err) {}
+      };
+      reader.readAsDataURL(f);
+    });
+    (function() {
+      const saved = localStorage.getItem('srinath_photo');
+      if (saved) profilePhoto.src = saved;
+    })();
+
+    /* ── Resume ── */
+    const resumeInput = document.getElementById('resumeInput');
+    const resumeDownload = document.getElementById('resumeDownload');
+    resumeInput.addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f || f.type !== 'application/pdf') { alert('Please upload a PDF.'); return; }
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const data = ev.target.result;
+        try { localStorage.setItem('srinath_resume', JSON.stringify({ name: f.name, data })); } catch(err) {}
+        setResume(f.name, data);
+      };
+      reader.readAsDataURL(f);
+    });
+    function setResume(name, data) {
+      resumeDownload.href = data;
+      resumeDownload.download = name;
+      resumeDownload.classList.remove('disabled');
+    }
+    (function() {
+      const stored = localStorage.getItem('srinath_resume');
+      if (stored) {
+        try { const obj = JSON.parse(stored); if (obj && obj.data) setResume(obj.name, obj.data); } catch(e) {}
+      }
+    })();
+    resumeDownload.addEventListener('click', ev => {
+      if (resumeDownload.classList.contains('disabled')) ev.preventDefault();
+    });
+  </script>
+</body>
+</html>
